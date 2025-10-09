@@ -3,10 +3,11 @@ provider "aws" {
 }
 
 resource "aws_s3_bucket" "github_runner_bucket" {
-  bucket = "github-runner-bucket-yourname"   # Replace with your unique bucket name
+  bucket = "test-bucket"   # Replace with your unique bucket name
   acl    = "private"
 
   tags = {
     Name = "Github Runner Bucket"
+    Description = "Created to run using github actions"
   }
 }
