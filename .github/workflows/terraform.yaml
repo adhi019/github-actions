@@ -18,9 +18,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2️⃣ (Optional) Display IAM identity to verify EC2 role access
-      - name: Verify AWS identity
-        run: aws sts get-caller-identity
 
       # 3️⃣ Setup Terraform
       - name: Setup Terraform
