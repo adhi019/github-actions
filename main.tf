@@ -1,5 +1,5 @@
 provider "aws" {
-  region = "us-east-1"   # Replace with your region
+  region = "eu-west-2"   # Replace with your region
 }
 
 resource "aws_s3_bucket" "github_runner_bucket" {
