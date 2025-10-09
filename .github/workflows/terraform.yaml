@@ -1,0 +1,45 @@
+name: Terraform S3 Deploy
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  terraform:
+    name: Terraform Apply
+    runs-on: [self-hosted, linux]   # your self-hosted Ubuntu EC2 runner
+    permissions:
+      contents: read
+
+    steps:
+      # 1️⃣ Checkout repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2️⃣ (Optional) Display IAM identity to verify EC2 role access
+      - name: Verify AWS identity
+        run: aws sts get-caller-identity
+
+      # 3️⃣ Setup Terraform
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.5  # or your preferred version
+
+      # 4️⃣ Initialize Terraform (with backend)
+      - name: Terraform Init
+        run: terraform init -input=false
+
+      # 5️⃣ Validate configuration
+      - name: Terraform Validate
+        run: terraform validate
+
+      # 6️⃣ Plan infrastructure changes
+      - name: Terraform Plan
+        run: terraform plan -input=false -out=tfplan
+
+      # 7️⃣ Apply infrastructure changes
+      - name: Terraform Apply
+        run: terraform apply -input=false -auto-approve tfplan
