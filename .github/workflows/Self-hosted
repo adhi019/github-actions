@@ -1,36 +1,33 @@
-# This is a basic workflow to help you get started with Actions
+# .github/workflows/first-github-workflow.yml
 
 name: First-github-workflow
 
-# Controls when the workflow will run
 on:
-  # Triggers the workflow on push or pull request events but only for the "main" branch
   push:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
-  # This workflow contains a single job called "build"
   build:
-    # The type of runner that the job will run on
-    runs-on: self-hosted
+    runs-on: [self-hosted, linux, X64]
 
-    # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v4
 
-      # Runs a single command using the runners shell
-      - name: Run a one-line script
-        run: echo Hello Adhi Lets complete this course
+      - name: Confirm runner details
+        run: |
+          echo "Runner Name: $RUNNER_NAME"
+          echo "Runner OS: $RUNNER_OS"
+          echo "Running on: $(hostname)"
+          echo "Working Directory: $(pwd)"
+          echo "GitHub Workspace: $GITHUB_WORKSPACE"
 
-      # Runs a set of commands using the runners shell
+      - name: Run a one-line script
+        run: echo "Hello Adhi! Let's complete this course 💪"
+
       - name: Run a multi-line script
         run: |
-          echo You will get your Knowledge So Pls work hard and crack a job. 
-          echo Let us win this time.
+          echo "You will get your knowledge — work hard and crack a job!"
+          echo "Let's win this time! 🚀"
