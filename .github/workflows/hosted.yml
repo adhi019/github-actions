@@ -1,0 +1,20 @@
+name: First-github-workflow
+'on':
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch: null
+jobs:
+  build:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run a one-line script
+        run: echo Hello Adhi Lets complete this course
+      - name: Run a multi-line script
+        run: |
+          echo You will get your Knowledge So Pls work hard and crack a job. 
+          echo Let us win this time.
