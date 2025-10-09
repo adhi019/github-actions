@@ -3,7 +3,7 @@ provider "aws" {
 }
 
 resource "aws_s3_bucket" "github_runner_bucket" {
-  bucket = "test-bucket"   # Replace with your unique bucket name
+  bucket = "github_runner_bucket"   # Replace with your unique bucket name
   acl    = "private"
 
   tags = {
